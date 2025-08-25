@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>ESP32 Monitor de Clima Online</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      text-align: center; 
+      background: linear-gradient(to right, #00c6ff, #0072ff); 
+      color: white; 
+      margin: 0; 
+      padding: 0;
+    }
+    h1 { 
+      margin: 20px 0; 
+      font-size: 28px; 
+    }
+    .card { 
+      background: rgba(255,255,255,0.15); 
+      padding: 20px; 
+      margin: 20px auto; 
+      width: 260px; 
+      border-radius: 15px; 
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    } 
+    .valor { 
+      font-size: 26px; 
+      font-weight: bold; 
+      margin: 10px 0; 
+    }
+  </style>
+</head>
+<body>
+  <h1>🌡️ Monitor de Clima ESP32</h1>
+  <div class="card">
+    <p>Temperatura</p>
+    <div id="temp" class="valor">-- &deg;C</div>
+  </div>
+  <div class="card">
+    <p>Umidade</p>
+    <div id="umid" class="valor">-- %</div>
+  </div>
+
+  <script>
+    // Substitua pelo seu token Blynk
+    const token = "dMB4Gg3DSVoX-owgfluqXX8gVJVUW_Fg";
+
+    async function atualizar() {
+      try {
+        // Busca temperatura do pino virtual V5
+        let r1 = await fetch(`https://blynk.cloud/external/api/get?token=${token}&vpin=V5`);
+        let temp = await r1.json();
+        document.getElementById('temp').innerHTML = temp + ' &deg;C';
+
+        // Busca umidade do pino virtual V6
+        let r2 = await fetch(`https://blynk.cloud/external/api/get?token=${token}&vpin=V6`);
+        let umid = await r2.json();
+        document.getElementById('umid').innerHTML = umid + ' %';
+      } catch(err) {
+        console.error("Erro ao buscar dados do Blynk:", err);
+      }
+    }
+
+    // Atualiza a cada 3 segundos
+    setInterval(atualizar, 3000);
+    atualizar(); // Atualiza imediatamente ao carregar a página
+  </script>
+</body>
+</html>
